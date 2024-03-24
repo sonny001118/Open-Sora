@@ -19,7 +19,6 @@ model = dict(
     type="STDiT-XL/2",
     space_scale=1.0,
     time_scale=1.0,
-    use_x_mask=True,
     from_pretrained=None,
     enable_flashattn=True,
     enable_layernorm_kernel=True,
@@ -48,7 +47,7 @@ wandb = False
 
 epochs = 1000
 log_every = 10
-ckpt_every = 500
+ckpt_every = 1000
 load = None
 
 batch_size = 8
