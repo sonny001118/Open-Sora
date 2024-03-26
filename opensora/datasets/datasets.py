@@ -1,5 +1,3 @@
-import os
-
 import numpy as np
 import pandas as pd
 import torch
@@ -8,8 +6,8 @@ from torchvision.datasets.folder import IMG_EXTENSIONS, pil_loader
 
 from opensora.registry import DATASETS
 
-from . import video_transforms
-from .utils import VID_EXTENSIONS, get_transforms_image, get_transforms_video
+from .utils import VID_EXTENSIONS, get_transforms_image, get_transforms_video, temporal_random_crop
+
 
 @DATASETS.register_module()
 class VideoTextDataset(torch.utils.data.Dataset):
@@ -33,7 +31,6 @@ class VideoTextDataset(torch.utils.data.Dataset):
         self.num_frames = num_frames
         self.frame_interval = frame_interval
         self.image_size = image_size
-        self.temporal_sample = video_transforms.TemporalRandomCrop(num_frames * frame_interval)
         self.transforms = {
             "image": get_transforms_image(image_size[0]),
             "video": get_transforms_video(image_size[0]),
@@ -58,13 +55,7 @@ class VideoTextDataset(torch.utils.data.Dataset):
             vframes, _, _ = torchvision.io.read_video(filename=path, pts_unit="sec", output_format="TCHW")
 
             # Sampling video frames
-            total_frames = len(vframes)
-            start_frame_ind, end_frame_ind = self.temporal_sample(total_frames)
-            assert (
-                end_frame_ind - start_frame_ind >= self.num_frames
-            ), f"{path} with index {index} has not enough frames."
-            frame_indice = np.linspace(start_frame_ind, end_frame_ind - 1, self.num_frames, dtype=int)
-            video = vframes[frame_indice]
+            video = temporal_random_crop(vframes, self.num_frames, self.frame_interval)
 
             # transform
             transform = self.transforms["video"]
