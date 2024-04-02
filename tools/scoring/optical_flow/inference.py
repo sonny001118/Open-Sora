@@ -21,7 +21,9 @@ def extract_frames_av(video_path, frame_inds=[0, 10, 20, 30]):
     for idx in frame_inds:
         if idx >= total_frames:
             idx = total_frames - 1
-        target_timestamp = int(idx * av.time_base / container.streams.video[0].average_rate)
+        target_timestamp = int(
+            idx * av.time_base / container.streams.video[0].average_rate
+        )
         container.seek(target_timestamp)
         frame = next(container.decode(video=0)).to_image()
         frames.append(frame)
@@ -56,7 +58,9 @@ class VideoTextDataset(torch.utils.data.Dataset):
         H, W = images.shape[-2:]
         if H > W:
             images = rearrange(images, "N C H W -> N C W H")
-        images = F.interpolate(images, size=(320, 576), mode="bilinear", align_corners=True)
+        images = F.interpolate(
+            images, size=(320, 576), mode="bilinear", align_corners=True
+        )
 
         return images
 
@@ -65,6 +69,8 @@ class VideoTextDataset(torch.utils.data.Dataset):
 
 
 def main():
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     parser = argparse.ArgumentParser()
     parser.add_argument("meta_path", type=str, help="Path to the input CSV file")
     parser.add_argument("--bs", type=int, default=4, help="Batch size")
@@ -86,8 +92,10 @@ def main():
         num_transformer_layers=6,
         reg_refine=True,
         task="flow",
+    ).eval()
+    ckpt = torch.load(
+        "./pretrained_models/unimatch/gmflow-scale2-regrefine6-mixdata-train320x576-4e7b215d.pth"
     )
-    ckpt = torch.load("./pretrained_models/unimatch/gmflow-scale2-regrefine6-mixdata-train320x576-4e7b215d.pth")
     model.load_state_dict(ckpt["model"])
     model = model.to(device)
     # model = torch.nn.DataParallel(model)
