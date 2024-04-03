@@ -2,17 +2,25 @@ import argparse
 import os
 
 import av
+import clip
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn.functional as F
 from torchvision.datasets.folder import pil_loader
-
 from tqdm import tqdm
-import clip
 
-
-IMG_EXTENSIONS = (".jpg", ".jpeg", ".png", ".ppm", ".bmp", ".pgm", ".tif", ".tiff", ".webp")
+IMG_EXTENSIONS = (
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".ppm",
+    ".bmp",
+    ".pgm",
+    ".tif",
+    ".tiff",
+    ".webp",
+)
 VID_EXTENSIONS = (".mp4", ".avi", ".mov", ".mkv")
 
 
@@ -27,7 +35,9 @@ def extract_frames(video_path, points=[0.5]):
     frames = []
     for point in points:
         target_frame = total_frames * point
-        target_timestamp = int((target_frame * av.time_base) / container.streams.video[0].average_rate)
+        target_timestamp = int(
+            (target_frame * av.time_base) / container.streams.video[0].average_rate
+        )
         container.seek(target_timestamp)
         frame = next(container.decode(video=0)).to_image()
         frames.append(frame)
@@ -42,17 +52,17 @@ class VideoTextDataset(torch.utils.data.Dataset):
 
     def __getitem__(self, index):
         row = self.meta.iloc[index]
-        path = row['path']
-        
+        path = row["path"]
+
         if is_video(path):
             img = extract_frames(path, points=[0.5])[0]
         else:
             img = pil_loader(path)
-            
+
         img = self.transform(img)
 
-        text = row['text']
-        text = clip.tokenize(text).squeeze()
+        text = row["text"]
+        text = clip.tokenize(text, truncate=True).squeeze()
 
         return img, text
 
