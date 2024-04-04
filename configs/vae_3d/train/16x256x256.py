@@ -16,7 +16,7 @@ sp_size = 1
 
 # Define Loss
 kl_weight = 0.000001
-perceptual_weight = 1.0
+perceptual_weight = 1.0 # TODO: need to change this to 0.1 !!! according to MAGVIT paper
 
 # Define model
 
@@ -36,17 +36,16 @@ model = dict(
     activation_fn = 'swish',
 )
 
-# TODO: check all these settings
-
-scheduler = dict(
-    type="iddpm",
-    timestep_respacing="",
-)
-
 # Others
 seed = 42
 outputs = "outputs"
-wandb = False
+
+# Training
+''' NOTE: 
+magvit uses about # samples (K) * epochs ~ 2-5 K,  num_frames = 4, reso = 128
+==> ours num_frams = 16, reso = 256, so samples (K) * epochs ~ [500 - 1200], 
+3-6 epochs for pexel, from pexel observation its correct
+'''
 
 epochs = 3
 log_every = 1
