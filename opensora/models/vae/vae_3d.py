@@ -80,12 +80,12 @@ class Encoder(nn.Module):
     """Encoder Blocks."""
     def __init__(self, 
         filters = 64,
-        num_res_blocks = 3,
+        num_res_blocks = 2,
         channel_multipliers = (1, 2, 2, 4),
         temporal_downsample = (True, True, False),
         num_groups = 32, # for nn.GroupNorm
         in_out_channels = 3, # SCH: added, in_channels at the start
-        latent_embed_dim = 256, 
+        latent_embed_dim = 256, # num channels for latent vector
         conv_downsample = False, 
         custom_conv_padding = None,
         activation_fn = 'swish',

@@ -48,7 +48,7 @@ magvit uses about # samples (K) * epochs ~ 2-5 K,  num_frames = 4, reso = 128
 3-6 epochs for pexel, from pexel observation its correct
 '''
 
-epochs = 5
+epochs = 10
 log_every = 1
 ckpt_every = 1000
 load = None
