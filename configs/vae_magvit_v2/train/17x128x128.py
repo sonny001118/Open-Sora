@@ -31,16 +31,6 @@ model = dict(
     activation_fn = 'swish',
     separate_first_frame_encoding = False,
     custom_conv_padding = None
-    # num_frames = num_frames,
-    # image_size = image_size,
-    # kl_loss_weight = 0.000001,
-    # perceptual_loss_weight = 0.1, # use vgg is not None and more than 0
-    # discriminator_factor = 1.0,
-    # discriminator_in_channels = 3,
-    # discriminator_filters = 128,
-    # discriminator_channel_multipliers = (2,4,4,4,4),
-    # discriminator_loss="hinge",
-    # discriminator_start = 50001,
 )
 
 
@@ -57,12 +47,14 @@ discriminator = dict(
 # loss weights 
 kl_loss_weight = 0.000001
 perceptual_loss_weight = 0.1 # use vgg is not None and more than 0
-discriminator_factor = 1.0
-discriminator_loss_weight = 0.5
+discriminator_factor = 1.0 # for discriminator adversarial loss
+# discriminator_loss_weight = 0.5 # for generator adversarial loss
+generator_factor = 0.5 # for generator adversarial loss
 lecam_loss_weight = None # TODO: not clear in MAGVIT what is the weight
-discriminator_loss="non-saturating"
+discriminator_loss_type="non-saturating"
+generator_loss_type="non-saturating"
 discriminator_start = 50000 # 50000 TODO: change to correct val, debug use -1 for now
-gradient_penalty_loss_weight = None # 10 # SCH: following MAGVIT config.vqgan.grad_penalty_cost, 10
+gradient_penalty_loss_weight = None # 10 # SCH: MAGVIT uses 10, opensora plan doesn't use
 ema_decay = 0.999  # ema decay factor for generator
 
 
