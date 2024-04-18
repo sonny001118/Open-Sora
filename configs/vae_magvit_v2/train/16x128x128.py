@@ -30,6 +30,7 @@ model = dict(
     kl_embed_dim = 64,
     activation_fn = 'swish',
     separate_first_frame_encoding = False,
+    disable_space = True,
     custom_conv_padding = None
 )
 
@@ -40,7 +41,7 @@ discriminator = dict(
     num_frames = num_frames,
     in_channels = 3,
     filters = 128,
-    channel_multipliers = (2,4,4,4,4) # (2,4,4,4) for 64x64 resolution
+    channel_multipliers = (2,4,4,4,4), # (2,4,4,4) for 64x64 resolution
 )
 
 
