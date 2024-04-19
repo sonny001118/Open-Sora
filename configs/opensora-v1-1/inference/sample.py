@@ -1,6 +1,6 @@
 num_frames = 16
 fps = 24 // 3
-image_size = (256, 256)
+image_size = (240, 426)
 multi_resolution = "STDiT2"
 
 # Define model
@@ -21,7 +21,7 @@ text_encoder = dict(
     type="t5",
     from_pretrained="DeepFloyd/t5-v1_1-xxl",
     cache_dir=None,  # "/mnt/hdd/cached_models",
-    model_max_length=300,
+    model_max_length=200,
 )
 scheduler = dict(
     type="iddpm",
@@ -38,4 +38,4 @@ prompt = None  # prompt has higher priority than prompt_path
 # Others
 batch_size = 1
 seed = 42
-save_dir = "./outputs/samples/"
+save_dir = "./samples/samples/"
