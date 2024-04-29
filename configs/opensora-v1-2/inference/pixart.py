@@ -1,11 +1,12 @@
 num_frames = 1
 fps = 1
-image_size = (2560, 1536)
-# image_size = (2048, 2048)
+# image_size = (2560, 1536)
+image_size = (2048, 2048)
 
 model = dict(
-    type="PixArtMS-1B/2",
-    # from_pretrained="PixArt-Sigma-XL-2-2K-MS.pth",
+    # type="PixArt-1B/2",
+    type="PixArt-XL/2",
+    from_pretrained="PixArt-Sigma-XL-2-2K-MS.pth",
     space_scale=4,
     no_temporal_pos_emb=True,
     enable_flashattn=True,
