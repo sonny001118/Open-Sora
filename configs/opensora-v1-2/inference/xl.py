@@ -1,4 +1,4 @@
-num_frames = 2
+num_frames = 1
 fps = 1
 image_size = (2560, 1536)
 # image_size = (2048, 2048)
@@ -7,6 +7,7 @@ multi_resolution = "STDiT2"
 model = dict(
     type="STDiT3-XL/2",
     from_pretrained="PixArt-Sigma-XL-2-2K-MS.pth",
+    qk_norm=True,
     enable_flashattn=True,
     enable_layernorm_kernel=True,
 )
@@ -25,7 +26,7 @@ text_encoder = dict(
 )
 scheduler = dict(
     type="dpm-solver",
-    num_sampling_steps=14,
+    num_sampling_steps=50,
     cfg_scale=4.5,
 )
 dtype = "bf16"
