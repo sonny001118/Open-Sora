@@ -19,7 +19,7 @@ bucket_config = {
     # ---
     "1080p": {1: (0.3, 2)},
     # ---
-    "2048": {1: (0.5, 1)},
+    "2048": {1: (1.0, 1)},
 }
 
 # Define acceleration
@@ -33,7 +33,7 @@ sp_size = 1
 # Define model
 model = dict(
     type="STDiT3-XL/2",
-    from_pretrained="PixArt-Sigma-XL-2-2K-MS.pth",
+    from_pretrained=None,
     qk_norm=True,
     enable_flashattn=True,
     enable_layernorm_kernel=True,

@@ -7,6 +7,7 @@ multi_resolution = "STDiT2"
 model = dict(
     type="STDiT3-XL/2",
     from_pretrained="PixArt-Sigma-XL-2-2K-MS.pth",
+    qk_norm=True,
     enable_flashattn=True,
     enable_layernorm_kernel=True,
 )
