@@ -1,6 +1,6 @@
 image_size = (240, 426)
 num_frames = 34
-fps = 30
+fps = 24
 frame_interval = 1
 
 prompt_path = "./assets/texts/t2v_samples.txt"
