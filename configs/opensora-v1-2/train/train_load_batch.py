@@ -1,6 +1,6 @@
 # Dataset settings
 dataset = dict(
-    type="BatchDataset",
+    type="BatchFeatureDataset",
 )
 
 grad_checkpoint = True
