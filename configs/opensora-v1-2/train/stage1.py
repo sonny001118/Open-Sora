@@ -59,6 +59,7 @@ model = dict(
     qk_norm=True,
     enable_flash_attn=True,
     enable_layernorm_kernel=True,
+    freeze_y_embedder=True,
 )
 vae = dict(
     type="OpenSoraVAE_V1_2",
@@ -99,7 +100,7 @@ outputs = "outputs"
 wandb = False
 epochs = 1000
 log_every = 10
-ckpt_every = 500
+ckpt_every = 1
 
 # optimization settings
 load = None
