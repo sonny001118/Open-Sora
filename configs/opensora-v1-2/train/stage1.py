@@ -4,7 +4,7 @@ dataset = dict(
     transform_name="resize_crop",
 )
 
-# h800
+# backup
 # bucket_config = {  # 20s/it
 #     "144p": {1: (1.0, 100), 51: (1.0, 30), 102: (1.0, 20), 204: (1.0, 8), 408: (1.0, 4)},
 #     # ---
